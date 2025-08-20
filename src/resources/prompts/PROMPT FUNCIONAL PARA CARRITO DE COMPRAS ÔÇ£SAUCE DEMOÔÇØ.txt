@@ -1,0 +1,27 @@
+Tarea: Genera el código para implementar las siguientes clases en lenguaje TypeScript considerando los siguientes nombres para las clases:
+a. carritoSaucedemo.locator
+b. carritoSaucedemo.page
+c. carritoSaucedemo.step
+
+Sigue estás instrucciones:
+1. Para crear el script de la clase “carritoSaucedemo.locator” usa como referencia la clase #file:loginSaucedemo.locator y crea los siguientes localizadores:
+    * Botón Add to cart del producto 1: //div[@class='inventory_list']/div[1]//button[text()='Add to cart']
+    * Botón Add to cart del producto 2: //div[@class='inventory_list']/div[4]//button[text()='Add to cart']
+    * Link de carrito: a[class='shopping_cart_link']
+    * Botón Checkout: button[id='checkout']
+    * First Name: input[id='first-name']
+    * Last Name: input[id='last-name']
+    * Postal code: input[id='postal-code']
+    * Botón Continue: input[id='continue']
+    * Botón Finish: button[id='finish']
+
+2. Para crear el script de la clase “carritoSaucedemo.page” considera lo siguiente:
+    * Crea un método donde se interactúe con los localizadores definidos en la clase “carritoSaucedemo.locator”
+    * Considera que la interacción con los localizadores debe ser en el mismo orden en que fueron definidos
+    * Considera usar esta función waitFor() antes de cada localizador 
+    * Usa como referencia la clase #file:loginSaucedemo.page pero
+    * Considera usar esta línea import { expect, Page } from '@playwright/test';
+
+3. Para crear el script de la clase “carritoSaucedemo.step” considera que es un step definition y realiza lo siguiente:
+    * Usa como referencia la clase #file:loginSaucedemo.step e incluye el parámetro { page } en todos los steps
+    * Crea cada uno de los steps asociados al escenario descrito en el feature #file:carritoSaucedemo.feature

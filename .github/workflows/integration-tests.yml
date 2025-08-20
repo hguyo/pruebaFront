@@ -1,0 +1,96 @@
+name: Functional Test - Integration
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Ingrese nombre de tag
+        type: string
+      userStory:
+        description: Ingrese el código de la HU, (Ejem. STTSTP-2323)
+        type: string
+        default: STTSTP-2323
+        required: true
+      chrome:
+        type: boolean
+        required: true
+        default: true
+        description: Ejecutar en Chrome Browser
+      firefox:
+        type: boolean
+        required: true
+        default: true
+        description: Ejecutar en Firefox Browser
+      quarter:
+        description: Ingrese el Q
+        type: choice
+        required: true  
+        options:
+          - Q1
+          - Q2
+          - Q3
+          - Q4
+      sprint:
+        description: Ingrese el sprint
+        type: choice
+        required: true
+        options:
+          - Sprint 1
+          - Sprint 2
+          - Sprint 3
+          - Sprint 4
+          - Sprint 5
+          - Sprint 6
+          - Sprint 7
+      squad:
+        description: Ingrese el squad
+        type: choice
+        required: true
+        options:
+          - Steel Pulse_1077581
+          - Los Shapis_1077582
+          - Paramore_1077584
+      jiraUserId:
+        description: Ingrese el usuario de Jira
+        type: string
+        required: true
+        default: 557058:acc6da92-6055-472a-a861-e441ea499aef
+
+jobs:
+  run-tests-on-chromium:
+    if: ${{github.event.inputs.chrome == 'true'}}
+    uses: "pacifico-seguros-org/tpl-job-cicd/.github/workflows/tpl-job-node-playwright.yml@latest"
+    with:
+      tag: ${{ inputs.tag }}
+      userStory: ${{ inputs.userStory }}
+      browser: chromium
+      envQmetry: Integration
+      envProperties: INTE
+      workspace: ./
+      quarter: ${{ inputs.quarter }}
+      sprint: ${{ inputs.sprint }}
+      squad: ${{ inputs.squad }}
+      jiraUserId: ${{ inputs.jiraUserId }}
+      flagQmetry: false
+    secrets:
+      JIRA_TOKEN: ${{ secrets.JIRA_TOKEN }}
+      JIRA_USER: ${{ vars.JIRA_USER }}
+
+  run-tests-on-firefox:
+    if: ${{github.event.inputs.firefox == 'true'}}
+    uses: "pacifico-seguros-org/tpl-job-cicd/.github/workflows/tpl-job-node-playwright.yml@latest"
+    with:
+      tag: ${{ inputs.tag }}
+      userStory: ${{ inputs.userStory }}
+      browser: firefox
+      envQmetry: Integration
+      envProperties: INTE
+      workspace: ./
+      quarter: ${{ inputs.quarter }}
+      sprint: ${{ inputs.sprint }}
+      squad: ${{ inputs.squad }}
+      jiraUserId: ${{ inputs.jiraUserId }}
+      flagQmetry: false
+    secrets:
+      JIRA_TOKEN: ${{ secrets.JIRA_TOKEN }}
+      JIRA_USER: ${{ vars.JIRA_USER }}

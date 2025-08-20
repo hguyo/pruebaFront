@@ -1,0 +1,22 @@
+Tarea: Genera el código para implementar las siguientes clases en lenguaje TypeScript considerando los siguientes nombres para las clases:
+a. loginSaucedemo.locator
+b. loginSaucedemo.page
+c. loginSaucedemo.step
+
+
+Sigue estás instrucciones:
+1. Para crear el script de la clase “loginSaucedemo.locator” usa como referencia la clase #file:login.locator y crea los siguientes localizadores:
+    * Ingrese usuario: input[id='user-name']
+    * Ingrese contraseña: input[id='password']
+    * Botón login: input[id='login-button']
+
+2. Para crear el script de la clase “loginSaucedemo.page” considera lo siguiente:
+    * Crea un método donde se interactúe con los localizadores definidos en la clase “loginSaucedemo.locator”
+    * Considera que la interacción con los localizadores debe ser en el mismo orden en que fueron definidos
+    * Considera usar esta función waitFor() antes de cada localizador 
+    * Usa como referencia la clase #file:login.page y reutiliza los métodos navigateToUrl y loginSuccess
+    * Considera usar esta línea import { expect, Page } from '@playwright/test';
+
+3. Para crear el script de la clase “loginSaucedemo.step” considera que es un step definition y realiza lo siguiente:
+    * Usa como referencia la clase #file:login.step e incluye el parámetro { page } en todos los steps
+    * Crea cada uno de los steps asociados al escenario descrito en el feature #file:loginSaucedemo.feature
